@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF Password Remover</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">PDF</span>
+            <span>PDF Tools</span>
+        </div>
+
+        <span class="header-label">Password Remover</span>
+    </header>
+
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="tag">
+                <span class="green-dot"></span>
+                SIMPLE PDF TOOL
+            </div>
+
+            <h1>Unlock Your <span>PDF</span></h1>
+
+            <p class="subtitle">
+                Remove password protection from your PDF files.
+                Upload your document, enter its password, and download
+                your unlocked PDF in seconds.
+            </p>
+
+        </section>
+
+
+        <section class="upload-card">
+
+            <div class="card-heading">
+                <div class="heading-icon">🔓</div>
+
+                <div>
+                    <h2>PDF Password Remover</h2>
+                    <p>Unlock your protected PDF document</p>
+                </div>
+            </div>
+
+
+            <div class="upload-area" id="uploadArea">
+
+                <input
+                    type="file"
+                    id="pdfFile"
+                    accept=".pdf,application/pdf"
+                    hidden
+                >
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Upload your PDF file</h3>
+
+                <p>Drag and drop your PDF here or</p>
+
+                <button
+                    type="button"
+                    class="browse-btn"
+                    id="browseBtn"
+                >
+                    Browse Files
+                </button>
+
+                <small>PDF files only · Maximum 25 MB</small>
+
+            </div>
+
+
+            <div class="file-info hidden" id="fileInfo">
+
+                <div class="pdf-icon">PDF</div>
+
+                <div class="file-details">
+                    <strong id="fileName"></strong>
+                    <small id="fileSize"></small>
+                </div>
+
+                <button
+                    type="button"
+                    class="remove-file"
+                    id="removeFile"
+                    aria-label="Remove selected file"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="password-section">
+
+                <label for="password">PDF Password</label>
+
+                <div class="password-input">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your PDF password"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="unlockBtn"
+                class="unlock-btn"
+            >
+                <span>🔓</span>
+                Unlock PDF
+            </button>
+
+
+            <div class="message hidden" id="message"></div>
+
+            <div class="loading hidden" id="loading">
+                <div class="spinner"></div>
+                <p>Unlocking your PDF...</p>
+            </div>
+
+        </section>
+
+
+        <section class="features">
+
+            <div class="feature">
+                <span>🔒</span>
+                <h3>Secure Processing</h3>
+                <p>Files are processed in memory without permanent storage.</p>
+            </div>
+
+            <div class="feature">
+                <span>⚡</span>
+                <h3>Fast Processing</h3>
+                <p>Unlock your PDF and download it quickly.</p>
+            </div>
+
+            <div class="feature">
+                <span>📄</span>
+                <h3>Simple to Use</h3>
+                <p>A straightforward interface with no account required.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>PDF Tools · Simple, Fast and Secure PDF Processing</p>
+    </footer>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
