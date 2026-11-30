@@ -6,7 +6,7 @@ from fastapi import FastAPI, File, Form, UploadFile, HTTPException
 from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pypdf import PdfReader, PdfWriter
-import fitz
+import pymupdf
 
 app = FastAPI(title="PDF Password Remover")
 
@@ -48,7 +48,7 @@ async def unlock_pdf(
                 detail="File size must be less than 25 MB."
             )
 
-        doc = fitz.open(stream=pdf_data, filetype="pdf")
+        doc = pymupdf.open(stream=pdf_data, filetype="pdf")
 
         if doc.needs_pass:
             if not doc.authenticate(password):
@@ -62,7 +62,7 @@ async def unlock_pdf(
 
         doc.save(
             output_buffer,
-            encryption=fitz.PDF_ENCRYPT_NONE
+            encryption=pymupdf.PDF_ENCRYPT_NONE
         )
 
         output_buffer.seek(0)

@@ -1,0 +1,35 @@
+const fs = require("fs");
+const path = require("path");
+
+const apiBaseUrl = process.env.MODAL_API_URL;
+
+if (!apiBaseUrl) {
+    throw new Error("Set MODAL_API_URL to your deployed Modal app URL.");
+}
+
+let parsedApiUrl;
+try {
+    parsedApiUrl = new URL(apiBaseUrl);
+} catch {
+    throw new Error("MODAL_API_URL must be a valid HTTPS URL.");
+}
+
+if (parsedApiUrl.protocol !== "https:" || parsedApiUrl.pathname !== "/") {
+    throw new Error("MODAL_API_URL must be an HTTPS origin without a path.");
+}
+
+const outputDir = path.join(__dirname, "dist");
+fs.mkdirSync(outputDir, { recursive: true });
+
+for (const file of ["index.html", "script.js", "style.css"]) {
+    let contents = fs.readFileSync(path.join(__dirname, file), "utf8");
+    if (file === "index.html") {
+        contents = contents.split("/static/").join("/");
+    }
+    fs.writeFileSync(path.join(outputDir, file), contents);
+}
+
+fs.writeFileSync(
+    path.join(outputDir, "api-config.js"),
+    `window.PDF_API_BASE_URL = ${JSON.stringify(apiBaseUrl.replace(/\/+$/, ""))};\n`
+);

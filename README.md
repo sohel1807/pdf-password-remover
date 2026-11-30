@@ -18,12 +18,17 @@ PDF as a download.
 ```text
 pdf-password-remover/
 ├── main.py
+├── modal_app.py
 ├── requirements.txt
 ├── README.md
 ├── Frontend/
 │   ├── index.html
+│   ├── api-config.js
+│   ├── build.js
+│   ├── package.json
 │   ├── script.js
-│   └── style.css
+│   ├── style.css
+│   └── vercel.json
 └── venv/
 ```
 
@@ -93,6 +98,35 @@ Multipart form fields:
 |---|---|---|
 | `file` | PDF upload | The protected PDF file |
 | `password` | Text | The PDF password |
+
+## Deploy
+
+The backend runs on Modal and the static frontend runs on Vercel.
+
+### Deploy the backend to Modal
+
+1. Install and configure the Modal CLI:
+
+   ```bash
+   pip install modal
+   modal setup
+   ```
+
+2. From the repository root, deploy the app:
+
+   ```bash
+   modal deploy modal_app.py
+   ```
+
+3. Copy the HTTPS app URL printed by Modal.
+
+### Deploy the frontend to Vercel
+
+1. Import the repository in Vercel and set **Root Directory** to `Frontend`.
+2. Add the environment variable `MODAL_API_URL` with the HTTPS app URL from Modal (no path, for example `https://your-app.modal.run`).
+3. Deploy. The included Vercel configuration builds the static site and embeds the backend URL.
+
+The Modal API allows requests from Vercel-hosted domains. If you use a custom frontend domain, add its exact origin to `allow_origins` in `modal_app.py` and redeploy the backend.
 
 ## Notes
 

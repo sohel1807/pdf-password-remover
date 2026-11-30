@@ -16,6 +16,7 @@ const message = document.getElementById("message");
 const loading = document.getElementById("loading");
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const API_BASE_URL = (window.PDF_API_BASE_URL || "").replace(/\/+$/, "");
 
 let selectedFile = null;
 
@@ -158,7 +159,7 @@ unlockBtn.addEventListener("click", async () => {
 
     try {
 
-        const response = await fetch("/unlock", {
+        const response = await fetch(`${API_BASE_URL}/unlock`, {
             method: "POST",
             body: formData
         });
